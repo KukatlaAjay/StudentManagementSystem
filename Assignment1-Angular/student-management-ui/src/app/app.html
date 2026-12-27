@@ -1,0 +1,163 @@
+
+<div class="container">
+
+  <h1>Student Management System</h1>
+
+  <p>Welcome to the Student Management Dashboard!</p>
+  @if (loading()) {
+  <p>Loading students...</p>
+}
+
+@if (successMessage()) {
+  <p class="success-message">{{ successMessage() }}</p>
+}
+
+@if (errorMessage() && !showForm()) {
+  <p class="error-message">{{ errorMessage() }}</p>
+}
+
+  <!-- Dashboard Cards -->
+  <div class="dashboard">
+
+    <div class="card">
+      <h2>Total Students</h2>
+      <p>{{ students().length }}</p>
+    </div>
+
+    <div class="card">
+      <h2>Total Courses</h2>
+      <p>{{ getTotalCourses() }}</p>
+    </div>
+
+  </div>
+
+  <!-- Add Student Button -->
+  <button (click)="openForm()">
+    Add Student
+  </button>
+
+  <!-- Add/Edit Student Form -->
+  @if (showForm()) {
+
+    <div class="form-container">
+
+      <h2>
+        {{ editingStudentId !== null ? 'Edit Student' : 'Add New Student' }}
+      </h2>
+
+      <!-- Validation Error Message -->
+      @if (errorMessage()) {
+        <p class="error-message">
+          {{ errorMessage() }}
+        </p>
+      }
+
+      <!-- Full Name -->
+      <label>Full Name</label>
+
+      <input
+        type="text"
+        [(ngModel)]="fullName"
+        placeholder="Enter full name"
+      />
+
+      <!-- Email -->
+      <label>Email</label>
+
+      <input
+        type="email"
+        [(ngModel)]="email"
+        placeholder="Enter email"
+      />
+
+      <!-- Course -->
+      <label>Course</label>
+
+      <input
+        type="text"
+        [(ngModel)]="course"
+        placeholder="Enter course"
+      />
+
+      <!-- Age -->
+      <label>Age</label>
+
+      <input
+        type="number"
+        [(ngModel)]="age"
+        placeholder="Enter age"
+      />
+
+      <!-- Save / Update Button -->
+      <button (click)="addStudent()">
+        {{ editingStudentId !== null ? 'Update Student' : 'Save Student' }}
+      </button>
+
+      <!-- Cancel Button -->
+      <button (click)="closeForm()">
+        Cancel
+      </button>
+
+    </div>
+  }
+
+  <!-- Search Student -->
+  <input
+    type="text"
+    [(ngModel)]="searchTerm"
+    placeholder="Search students by name or email"
+  />
+
+  <!-- Student List -->
+  <h2>Student List</h2>
+
+  <table>
+
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Full Name</th>
+        <th>Email</th>
+        <th>Course</th>
+        <th>Age</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      @for (student of filteredStudents(); track student.id) {
+
+        <tr>
+          <td>{{ student.id }}</td>
+          <td>{{ student.fullName }}</td>
+          <td>{{ student.email }}</td>
+          <td>{{ student.course }}</td>
+          <td>{{ student.age }}</td>
+
+          <td>
+            <button (click)="editStudent(student)">
+              Edit
+            </button>
+
+            <button (click)="deleteStudent(student.id)">
+              Delete
+            </button>
+          </td>
+        </tr>
+
+      } @empty {
+
+        <tr>
+          <td colspan="6">
+            No students available.
+          </td>
+        </tr>
+
+      }
+
+    </tbody>
+
+  </table>
+
+</div>
